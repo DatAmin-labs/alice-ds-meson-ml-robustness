@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it using the metadata below."
+title: "Robust ML for ALICE D_s Meson Classification"
+type: software
+authors:
+  - family-names: "Adahman"
+    given-names: "Amin Mohammed"
+year: 2026
+license: MIT
+repository-code: "https://github.com/DatAmin-labs/alice-ds-meson-ml-robustness"
+abstract: >-
+  A comparative robustness study of seven machine-learning and deep-learning
+  classifiers for prompt versus non-prompt D_s meson classification using ALICE
+  Monte Carlo data under simulated detector-resolution effects.
+keywords:
+  - machine learning
+  - particle physics
+  - ALICE
+  - robustness
+  - distribution shift
+  - explainable AI
