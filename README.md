@@ -2,6 +2,8 @@
 
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-F37626?logo=jupyter&logoColor=white)](notebooks/alice-ds-meson-robustness.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/DatAmin-labs/alice-ds-meson-ml-robustness/blob/main/notebooks/alice-ds-meson-robustness.ipynb)
+[![Smoke test](https://github.com/DatAmin-labs/alice-ds-meson-ml-robustness/actions/workflows/smoke-test.yml/badge.svg)](https://github.com/DatAmin-labs/alice-ds-meson-ml-robustness/actions/workflows/smoke-test.yml)
 [![License: MIT](https://img.shields.io/badge/Code-MIT-yellow.svg)](LICENSE)
 
 An MSc Big Data dissertation investigating whether strong classifier performance survives realistic input degradation. Seven machine-learning and deep-learning models are benchmarked on ALICE Monte Carlo data for binary prompt vs non-prompt Dₛ meson classification, then stress-tested with Gaussian feature smearing that simulates detector-resolution effects.
@@ -70,6 +72,8 @@ Accuracy, ROC AUC, Macro-F1, SHAP, and feature-importance analysis
 ├── assets/                 # Selected portfolio-ready result figures
 ├── notebooks/
 │   └── alice-ds-meson-robustness.ipynb
+├── scripts/                # Data download and fast validation commands
+├── src/alice_robustness/   # Reusable loading, smearing, and evaluation code
 ├── reports/
 │   └── msc-dissertation.pdf
 ├── CITATION.cff
@@ -92,10 +96,35 @@ Activate the environment, then run:
 
 ```bash
 python -m pip install -r requirements.txt
+python scripts/download_data.py
 jupyter lab notebooks/alice-ds-meson-robustness.ipynb
 ```
 
-The source datasets are downloaded from CERNBox by the notebook and are intentionally excluded from version control because of their size. A full run trains seven models, including two PyTorch networks, and may take considerable time on CPU.
+Use `requirements-lock.txt` instead when exact top-level package versions are required for a reproducible environment.
+
+The source datasets are downloaded from CERNBox and are intentionally excluded from version control because of their size. The downloader is cross-platform and safely reuses existing files.
+
+### Five-minute validation
+
+The smoke test uses a small synthetic dataset to verify the reusable smearing, evaluation, and Random Forest workflow without downloading the CERN data or training the neural networks.
+
+```bash
+python -m pip install -r requirements-smoke.txt
+python scripts/smoke_test.py
+```
+
+GitHub Actions runs this same check on every push and pull request.
+
+### Runtime expectations
+
+| Workflow | Typical requirement |
+|---|---|
+| Smoke test | Under 1 minute after installation; less than 1 GB RAM |
+| Data download | Several hundred MB; duration depends on CERNBox and network speed |
+| Full CPU notebook | Approximately 45-75 minutes; 16 GB RAM recommended |
+| Full GPU notebook | Approximately 15-35 minutes; CUDA-compatible PyTorch recommended |
+
+Actual times vary by hardware. The saved notebook outputs and figures allow reviewers to inspect the full results without retraining every model.
 
 ## Interpretability
 
